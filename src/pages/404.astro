@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { link } from '../lib/content';
+---
+<Base title="Page not found">
+  <div class="pagehead"><h1>Page not found</h1></div>
+  <p>Try the <a href={link('archive/')}>archive</a>, which lists everything.</p>
+</Base>

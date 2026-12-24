@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Stream from '../components/Stream.astro';
+import { SITE } from '../config';
+import { getEntries, link } from '../lib/content';
+const entries = await getEntries();
+---
+<Base>
+  <h1 class="sr">{SITE.title}</h1>
+  <Stream entries={entries.slice(0, SITE.homepageItems)} />
+  {entries.length > SITE.homepageItems && <p class="more"><a href={link('archive/')}>Older entries</a></p>}
+</Base>

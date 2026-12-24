@@ -1,0 +1,13 @@
+---
+import Item from './Item.astro';
+import { dayOf, groupBy, type Entry } from '../lib/content';
+interface Props { entries: Entry[] }
+const days = groupBy(Astro.props.entries, (e) => dayOf(e.data.date));
+---
+{days.length === 0 && <p class="empty">Nothing here yet.</p>}
+{days.map(([day, entries]) => (
+  <section class="day">
+    <h2>{day}</h2>
+    <div>{entries.map((entry) => <Item entry={entry} />)}</div>
+  </section>
+))}

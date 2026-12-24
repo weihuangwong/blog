@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stream from '../../components/Stream.astro';
+import { TYPES, TYPE_NAMES } from '../../config';
+import { getEntries, link } from '../../lib/content';
+export const getStaticPaths = () => TYPE_NAMES.map((type) => ({ params: { type }, props: { type } }));
+const { type } = Astro.props;
+---
+<Base title={TYPES[type].label} current={type}>
+  <div class="pagehead"><h1>{TYPES[type].label}</h1><a href={link(`${type}/feed.xml`)}>RSS for {TYPES[type].label.toLowerCase()}</a></div>
+  <Stream entries={await getEntries(type)} />
+</Base>

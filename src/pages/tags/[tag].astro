@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stream from '../../components/Stream.astro';
+import { getEntries } from '../../lib/content';
+export async function getStaticPaths() {
+  const entries = await getEntries();
+  return [...new Set(entries.flatMap((e) => e.data.tags))].map((tag) => ({
+    params: { tag },
+    props: { tag, entries: entries.filter((e) => e.data.tags.includes(tag)) },
+  }));
+}
+const { tag, entries } = Astro.props;
+---
+<Base title={`#${tag}`}>
+  <div class="pagehead"><h1>#{tag}</h1></div>
+  <Stream entries={entries} />
+</Base>

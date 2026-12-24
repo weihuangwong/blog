@@ -1,0 +1,26 @@
+name: Post a note
+on:
+  workflow_dispatch:
+    inputs:
+      text: { description: "The note, in Markdown", required: true, type: string }
+      tags: { description: "Tags, separated by commas", type: string }
+      url: { description: "Link (makes it a blogmark)", type: string }
+      title: { description: "Title", type: string }
+      draft: { description: "Save as a draft", type: boolean, default: false }
+permissions: { contents: write, actions: write }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/new_note.py
+        env:
+          NOTE_TEXT: ${{ inputs.text }}
+          NOTE_TAGS: ${{ inputs.tags }}
+          NOTE_URL: ${{ inputs.url }}
+          NOTE_TITLE: ${{ inputs.title }}
+          NOTE_DRAFT: ${{ inputs.draft }}
+      - run: scripts/commit_and_deploy.sh "Post a note"
+        env:
+          GH_TOKEN: ${{ github.token }}

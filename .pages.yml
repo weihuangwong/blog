@@ -1,0 +1,68 @@
+# Pages CMS: sign in at app.pagescms.org with GitHub and open this repository.
+media:
+  input: public/uploads
+  output: /uploads
+settings:
+  content:
+    merge: true # keep fields not listed below, such as readerId
+components:
+  date: { label: Date, type: date, required: true, options: { time: true, timezone: America/Los_Angeles } }
+  draft: { label: Draft, type: boolean, default: true }
+  tags:
+    label: Tags
+    type: string
+    list: true
+    pattern: { regex: "^[a-z0-9]+(-[a-z0-9]+)*$", message: "Lowercase words joined by hyphens" }
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: src/content/posts
+    view: { fields: [title, date, draft], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, component: date }
+      - { name: draft, component: draft }
+      - { name: tags, component: tags }
+      - { name: summary, label: Summary, type: text }
+      - { name: body, label: Body, type: rich-text }
+  - name: notes
+    label: Notes
+    type: collection
+    path: src/content/notes
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    view: { fields: [date, draft], primary: date, default: { sort: date, order: desc } }
+    fields:
+      - { name: body, label: Note, type: rich-text }
+      - { name: date, component: date }
+      - { name: draft, component: draft }
+      - { name: tags, component: tags }
+      - { name: title, label: Title (optional), type: string }
+  - name: blogmarks
+    label: Blogmarks
+    type: collection
+    path: src/content/blogmarks
+    view: { fields: [title, date, draft], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: url, label: Link, type: string, required: true }
+      - { name: body, label: Commentary, type: rich-text }
+      - { name: author, label: Author, type: string }
+      - { name: via, label: Via link, type: string }
+      - { name: date, component: date }
+      - { name: draft, component: draft }
+      - { name: tags, component: tags }
+  - name: quotes
+    label: Quotes
+    type: collection
+    path: src/content/quotes
+    view: { fields: [source, date, draft], primary: source, default: { sort: date, order: desc } }
+    fields:
+      - { name: quote, label: Quote, type: text, required: true }
+      - { name: source, label: Source title, type: string, required: true }
+      - { name: url, label: Source link, type: string }
+      - { name: author, label: Author, type: string }
+      - { name: body, label: Comment, type: rich-text }
+      - { name: date, component: date }
+      - { name: draft, component: draft }
+      - { name: tags, component: tags }

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Item from '../../components/Item.astro';
+import { getEntries, summaryOf, titleOf } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await getEntries()).map((entry) => ({
+    params: { type: entry.collection, id: entry.id },
+    props: { entry },
+  }));
+}
+const { entry } = Astro.props;
+---
+<Base title={titleOf(entry)} description={summaryOf(entry)} current={entry.collection} article>
+  <Item entry={entry} full />
+</Base>

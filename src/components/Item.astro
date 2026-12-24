@@ -1,0 +1,59 @@
+---
+import { TYPES } from '../config';
+import { bodyHtml, dayOf, host, link, permalink, summaryOf, wordCount, type Entry } from '../lib/content';
+
+interface Props { entry: Entry; full?: boolean }
+const { entry: e, full = false } = Astro.props;
+const H = full ? 'h1' : 'h3';
+const words = wordCount(e);
+---
+<article class:list={['item', e.collection, { full }]}>
+  {e.data.draft && <p class="draft">Draft: visible only on your computer</p>}
+
+  {e.collection === 'posts' && (
+    <>
+      <H>{full ? e.data.title : <a href={permalink(e)}>{e.data.title}</a>}</H>
+      {full
+        ? <div class="prose" set:html={bodyHtml(e)} />
+        : <p class="summary">{summaryOf(e)} <a href={permalink(e)} aria-label={`Read ${e.data.title}`}>Read {words.toLocaleString('en-US')} words</a></p>}
+    </>
+  )}
+
+  {e.collection === 'notes' && (
+    <>
+      {e.data.title && <H>{e.data.title}</H>}
+      <div class="prose" set:html={bodyHtml(e)} />
+    </>
+  )}
+
+  {e.collection === 'blogmarks' && (
+    <>
+      <H><a href={e.data.url}>{e.data.title}</a></H>
+      <p class="from">
+        {host(e.data.url)}{e.data.author && `, ${e.data.author}`}
+        {e.data.via && <> (<a href={e.data.via}>via</a>)</>}
+      </p>
+      <div class="prose" set:html={bodyHtml(e)} />
+    </>
+  )}
+
+  {e.collection === 'quotes' && (
+    <>
+      <figure>
+        <blockquote cite={e.data.url}>
+          {e.data.quote.split(/\n{2,}/).map((p) => <p>{p}</p>)}
+        </blockquote>
+        <figcaption>
+          {e.data.author && `${e.data.author}, `}
+          {e.data.url ? <a href={e.data.url}>{e.data.source}</a> : <cite>{e.data.source}</cite>}
+        </figcaption>
+      </figure>
+      <div class="prose" set:html={bodyHtml(e)} />
+    </>
+  )}
+
+  <p class="meta">
+    <a href={permalink(e)}><time datetime={e.data.date.toISOString()}>{full ? dayOf(e.data.date) : TYPES[e.collection].one}</time></a>
+    {e.data.tags.map((t) => <a class="tag" href={link(`tags/${t}/`)}>#{t}</a>)}
+  </p>
+</article>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { TYPES } from '../config';
+import { getEntries, groupBy, monthOf, permalink, titleOf } from '../lib/content';
+const months = groupBy(await getEntries(), (e) => monthOf(e.data.date));
+---
+<Base title="Archive">
+  <div class="pagehead"><h1>Archive</h1></div>
+  {months.map(([month, entries]) => (
+    <section class="day">
+      <h2>{month}</h2>
+      <ul class="rows">{entries.map((e) => <li><a href={permalink(e)}>{titleOf(e)}</a><span>{TYPES[e.collection].one}</span></li>)}</ul>
+    </section>
+  ))}
+</Base>
