@@ -1,8 +1,8 @@
 // The settings you'll want to edit first.
 export const SITE = {
-  title: "Wei’s blog",
+  title: "Weihuang’s blog",
   description: 'Links, quotes, short notes and the occasional long post.',
-  author: 'Wei',
+  author: 'Weihuang Wong',
   timeZone: 'America/Los_Angeles',
   homepageItems: 40,
 };
