@@ -1,7 +1,7 @@
 ---
 title: Genesis of this blog
 date: 2026-12-24T13:41-08:00
-draft: true
+draft: false
 tags:
   - blogging
   - ai
