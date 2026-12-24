@@ -4,6 +4,7 @@ date: 2026-12-24T13:41-08:00
 draft: true
 tags:
   - blogging
+  - ai
 summary: >-
   I have the week off and wanted to get back to blogging, so naturally I started
   by building a system.
