@@ -1,11 +1,13 @@
 ---
 title: "Sample post: four shapes, one stream"
 date: 2026-12-19T10:00:00-08:00
-draft: false
-tags: [sample]
-summary: "A long post shows its title and summary in the stream. The full text lives on its own page."
+draft: true
+tags:
+  - sample
+summary: >-
+  A long post shows its title and summary in the stream. The full text lives on
+  its own page.
 ---
-
 This is what a long post looks like. Delete this file when you have a real one.
 
 ## Writing
