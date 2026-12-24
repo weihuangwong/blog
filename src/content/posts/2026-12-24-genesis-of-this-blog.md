@@ -1,5 +1,5 @@
 ---
-title: Genesis of this blog
+title: How I built this blog
 date: 2026-12-24T13:41-08:00
 draft: false
 tags:
