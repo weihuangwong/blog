@@ -17,5 +17,7 @@ url: https://yiqingxu.substack.com/p/ten-suggestions-for-students-in-the
 author: Yiqing Xu
 date: 2026-12-25T21:55-08:00
 draft: false
+tags:
+  - ai
 ---
 Yiqing was my quantitative methods TA when I was a grad student (this was, of course, quite a long time ago). Any student would be lucky to have him as a teacher.
