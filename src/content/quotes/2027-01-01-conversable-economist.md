@@ -17,4 +17,4 @@ date: 2027-01-01T13:46:05-08:00
 draft: false
 tags: []
 ---
-This observation holds for content in general, including apps. Cf. Armin Ronacher's remark in his blog that "I’m in countless chats where friends and colleagues send me their latest vibecoded things. Individually they are remarkable, but I rarely care about them. That’s where we are." The silver lining, as it were, is that attention may still rely on the human, shoe leather work of workshopping ideas, giving seminars and demos, making calls, cultivating relationships, and making the case to people of why what you made it worth their time.
+This observation holds for content in general, including apps. Cf. Armin Ronacher's remark in his blog that "I’m in countless chats where friends and colleagues send me their latest vibecoded things. Individually they are remarkable, but I rarely care about them. That’s where we are." The silver lining, as it were, is earning people's attention may still rely on the human, shoe leather work of workshopping ideas, giving seminars and demos, soliciting criticisms, and responding to feedback -- in short, active participation in a human community.
