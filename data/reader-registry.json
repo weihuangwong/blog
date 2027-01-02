@@ -13,5 +13,20 @@
     "date": "2027-01-01T13:46:05-08:00",
     "hash": "9359b49cbe3ba352bbd3d78c4e83d112e69a2f99e350d7fc4affb342c349289b",
     "path": "src/content/quotes/2027-01-01-conversable-economist.md"
+  },
+  "01mb9zna8sevdagz46pfvwjdrp": {
+    "date": "2027-01-02T01:25:29-08:00",
+    "hash": "74d10d765f2fcabeadcf12cdc14f331047feda7efe3541f24ee270e512b9bfcf",
+    "path": "src/content/blogmarks/2027-01-02-2026-in-llms-the-year-of-tools-in-a-loop.md"
+  },
+  "01mbadvss597yqp7jjg69sabgm": {
+    "date": "2027-01-02T01:25:29-08:00",
+    "hash": "fe330742463e8b0da982a9eb0df03d7083ca74b94bb0d88b9bd66ab799a4fb18",
+    "path": "src/content/quotes/2027-01-02-jonathan-kujawa.md"
+  },
+  "01mbah5esnjqqcsxnps5byfeyb": {
+    "date": "2027-01-02T01:25:29-08:00",
+    "hash": "08e796dabc0e0b64c60e6defff3b5022f65be4f329600dd52b7679a21b307954",
+    "path": "src/content/quotes/2027-01-02-simon-willisons-weblog.md"
   }
 }
